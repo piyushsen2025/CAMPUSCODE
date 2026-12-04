@@ -590,17 +590,29 @@ a:focus-visible,
   }
 
   .sidebar {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: min(84vw, 300px);
-    height: 100dvh;
-    transform: translateX(-105%);
-    transition: transform .28s cubic-bezier(.2, .7, .2, 1);
-    z-index: 1000;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    padding: 14px 16px;
+    transform: none;
+    overflow: visible;
+    z-index: 5;
   }
 
-  .sidebar.open {
-    transform: translateX(0);
+  .sidebar-top {
+    gap: 14px;
+  }
+
+  .nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .sidebar-bottom {
+    display: none;
   }
 
   .topbar {
